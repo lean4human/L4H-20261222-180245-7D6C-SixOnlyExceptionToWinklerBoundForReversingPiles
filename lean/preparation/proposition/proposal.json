@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "conjectured that 6 is the only exception",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n → n ≠ 6 → pileReversalMoves n = winklerBound n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-62f4dc02fc968ef46e5c17e86a76308c6bd56525",
+  "reading": {
+    "en": {
+      "contribution": "Lean statement for every number of piles from two on except six, with the least number of moves defined as an infimum over reversing runs and Winkler's bound as a natural number quotient.",
+      "credit": "Hiro Ito, Junichi Teruyama and Yuichi Yoshida conjecture this in Section 4 of An almost optimal algorithm for Winkler's sorting pairs in bins (2012), after a computer search up to twenty bins, and the selected edition restates it. Peter Winkler gave the lower bound. The bound is attained for one more than a power of two piles, by the work of Ito, Teruyama and Yoshida and by Theorem 12 of the edition. Together with the values for at most eight piles that the edition takes from OEIS A013927, the explicit solutions of the edition show that it is attained for every number of piles from two to twenty-three except six and for twenty-five and twenty-seven. The smallest open case is twenty-four.",
+      "motivation": "A proof would determine every term of OEIS A013927 by a closed formula. A counterexample would be a second number of piles that needs more moves than Winkler's bound, the first candidates being twenty-four and twenty-six.",
+      "statement": "For every $n\\ge2$ with $n\\ne6$, the order of the $n$ piles $\\{1,1\\},\\dots,\\{n,n\\}$ can be reversed with exactly $\\lceil n(2n-1)/3\\rceil$ moves, so that $a(n)=\\lceil n(2n-1)/3\\rceil$. Thus six is the only number of piles, from two on, for which Winkler's lower bound is not attained.",
+      "title": "Conjecture of Ito, Teruyama and Yoshida that six is the only exception, from two piles on, to Winkler's bound for reversing piles of two cards"
+    },
+    "zh": {
+      "contribution": "Lean 命题涵盖除六以外从两堆起的每个堆数，最少步数定义为所有反转操作序列长度的下确界，Winkler 下界写成自然数商。",
+      "credit": "Hiro Ito、Junichi Teruyama 与 Yuichi Yoshida 在 An almost optimal algorithm for Winkler's sorting pairs in bins（2012 年）第 4 节中，经计算机搜索至二十个箱子后提出这一猜想，本版予以重述。下界由 Peter Winkler 给出。对比二的幂多一的堆数，下界可达，这由 Ito、Teruyama 与 Yoshida 的工作以及本版定理 12 给出。结合本版取自 OEIS A013927 的不超过八堆的值，本版的显式解表明除六以外从二到二十三的每个堆数以及二十五和二十七均可达下界。最小的未解决情形是二十四。",
+      "motivation": "证明将以封闭公式确定 OEIS A013927 的每一项；反例将是另一个需要多于 Winkler 下界步数的堆数，首要候选为二十四与二十六。",
+      "statement": "对每个 $n\\ge2$ 且 $n\\ne6$，$n$ 堆 $\\{1,1\\},\\dots,\\{n,n\\}$ 的顺序可以恰用 $\\lceil n(2n-1)/3\\rceil$ 步反转，从而 $a(n)=\\lceil n(2n-1)/3\\rceil$。因此在两堆及以上的堆数中，六是唯一使 Winkler 下界不可达的堆数。",
+      "title": "Ito、Teruyama 与 Yoshida 猜想：反转每堆两张牌的牌堆时，在两堆及以上的堆数中六是 Winkler 下界的唯一例外"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-180245-7D6C-SixOnlyExceptionToWinklerBoundForReversingPiles",
+  "review_scope": {
+    "boundary_cases": "One pile is excluded: it needs no move while the bound gives one, and both the article of Ito, Teruyama and Yoshida and Theorem 3 of the edition treat at least two piles. Six piles are excluded as the known exception. Every other number of piles is claimed, including the open cases twenty-four, twenty-six and all from twenty-eight on.",
+    "correspondence": {
+      "conclusion": "The least number of moves that reverse the n piles equals winklerBound n.",
+      "correspondence": "Being solvable with exactly the bound many moves, given Winkler's lower bound, is the same as the least number of moves being equal to the bound, so the equation states the conjecture for each number of piles. Restricting to at least two piles and excluding six gives the conjecture's range. Card names follow the starting piles; the article names balls by their destination bins, which renames the cards without changing any number of moves.",
+      "definitions": "pileStart, pileGoal, pileMove, pileRun and pileSolvable are as for the lower bound. pileReversalMoves n is the infimum of the set of k with pileSolvable n k. winklerBound n is the natural number quotient of n times one less than twice n, plus two, by three, which is the ceiling of one third of n times one less than twice n.",
+      "hypotheses": "n is at least two and differs from six.",
+      "reviewer": "site-review-W_kCtiCgW1ds5iqNiVUV-BCE3vm87_Gv-sv7LhKBCEM",
+      "scope": "Every number of piles from two on except six.",
+      "source_statement": "Page 1, Section 1, third paragraph, conjecture of Ito, Teruyama and Yoshida that six is the only exception: conjectured that 6 is the only exception"
+    },
+    "dependencies": "Mathlib with file-scope definitions of the positions of the card puzzle as maps from the piles to multisets of cards, the starting and reversed positions, one exchange between adjacent piles, runs and solvability with a given number of moves, the least number of moves, Winkler's bound as a natural number quotient and the renaming of every card to its mirror card.",
+    "domains": "Numbers of piles are natural numbers, and pileReversalMoves n is the infimum of a set of natural numbers.",
+    "nonvacuity": "For two piles the claim holds with two moves, and every number of piles from two on has a reversing run by the result of Ito, Teruyama and Yoshida, so each infimum is the length of a shortest run.",
+    "preparer": "site-publication-62f4dc02fc968ef46e5c17e86a76308c6bd56525",
+    "reviewer": "site-review-W_kCtiCgW1ds5iqNiVUV-BCE3vm87_Gv-sv7LhKBCEM",
+    "source_sha256": "9c2da109bf51d0a99c2e5d0aaa032699a0dde83074cb873ce38665793490952d",
+    "target_digest": "0c8037150b6a8f83c6fcb67be77260e7324e606a8dd2cfcb9fa79ccff63075c3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hiro Ito",
+      "Junichi Teruyama",
+      "Yuichi Yoshida"
+    ],
+    "locator": "Page 1, Section 1, third paragraph, conjecture of Ito, Teruyama and Yoshida that six is the only exception",
+    "path": "README.md",
+    "prior_credit": "Hiro Ito, Junichi Teruyama and Yuichi Yoshida conjecture this in Section 4 of An almost optimal algorithm for Winkler's sorting pairs in bins (2012), after a computer search up to twenty bins, and the selected edition restates it. Peter Winkler gave the lower bound. The bound is attained for one more than a power of two piles, by the work of Ito, Teruyama and Yoshida and by Theorem 12 of the edition. Together with the values for at most eight piles that the edition takes from OEIS A013927, the explicit solutions of the edition show that it is attained for every number of piles from two to twenty-three except six and for twenty-five and twenty-seven. The smallest open case is twenty-four.",
+    "revision": "62f4dc02fc968ef46e5c17e86a76308c6bd56525",
+    "sha256": "9c2da109bf51d0a99c2e5d0aaa032699a0dde83074cb873ce38665793490952d"
+  },
+  "source_digest": "9c2da109bf51d0a99c2e5d0aaa032699a0dde83074cb873ce38665793490952d",
+  "sources": {
+    "README.md": {
+      "sha256": "9c2da109bf51d0a99c2e5d0aaa032699a0dde83074cb873ce38665793490952d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A position of the card puzzle with `n` piles: pile `i` holds a multiset of cards, and each\ncard is named by the pile where it starts. -/\nabbrev PilePosition (n : ℕ) := Fin n → Multiset (Fin n)\n\n/-- The starting position: pile `i` holds two copies of card `i`. -/\ndef pileStart (n : ℕ) : PilePosition n := fun i => {i, i}\n\n/-- The target position with the order of the piles reversed: pile `i` holds two copies of\ncard `Fin.rev i`, the card that starts in the mirror pile. -/\ndef pileGoal (n : ℕ) : PilePosition n := fun i => {Fin.rev i, Fin.rev i}\n\n/-- One move transposes a card `x` of pile `i` with a different card `y` of the adjacent\npile `j`, the pile just right of `i`. -/\ndef pileMove (n : ℕ) (p q : PilePosition n) : Prop :=\n  ∃ i j : Fin n, j.val = i.val + 1 ∧ ∃ x ∈ p i, ∃ y ∈ p j, x ≠ y ∧\n    q = Function.update (Function.update p i (y ::ₘ (p i).erase x)) j (x ::ₘ (p j).erase y)\n\n/-- `pileRun n k p`: the positions `p 0, p 1, ..., p k` start at the starting position, finish\nat the reversed position, and consecutive positions differ by one move. -/\ndef pileRun (n k : ℕ) (p : ℕ → PilePosition n) : Prop :=\n  p 0 = pileStart n ∧ p k = pileGoal n ∧ ∀ t < k, pileMove n (p t) (p (t + 1))\n\n/-- `pileSolvable n k`: some sequence of exactly `k` moves reverses the order of the piles. -/\ndef pileSolvable (n k : ℕ) : Prop :=\n  ∃ p : ℕ → PilePosition n, pileRun n k p\n\n/-- The least number of moves that reverse the order of the `n` piles (OEIS A013927). -/\nnoncomputable def pileReversalMoves (n : ℕ) : ℕ :=\n  sInf {k : ℕ | pileSolvable n k}\n\n/-- Winkler's bound, the least integer at least `n * (2 * n - 1) / 3`. -/\ndef winklerBound (n : ℕ) : ℕ :=\n  (n * (2 * n - 1) + 2) / 3\n\n/-- Conjecture of Ito, Teruyama and Yoshida: six is the only number of piles, from two on, for\nwhich Winkler's bound is not attained. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n → n ≠ 6 → pileReversalMoves n = winklerBound n\n",
+    "state": "preparing",
+    "target_digest": "0c8037150b6a8f83c6fcb67be77260e7324e606a8dd2cfcb9fa79ccff63075c3"
+  },
+  "target_id": "proposition"
+}
