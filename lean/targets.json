@@ -9,5 +9,35 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261222-180245-7D6C-SixOnlyExceptionToWinklerBoundForReversingPiles",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "0c8037150b6a8f83c6fcb67be77260e7324e606a8dd2cfcb9fa79ccff63075c3",
+      "source": {
+        "revision": "62f4dc02fc968ef46e5c17e86a76308c6bd56525",
+        "path": "README.md",
+        "sha256": "9c2da109bf51d0a99c2e5d0aaa032699a0dde83074cb873ce38665793490952d",
+        "authors": [
+          "Hiro Ito",
+          "Junichi Teruyama",
+          "Yuichi Yoshida"
+        ],
+        "locator": "Page 1, Section 1, third paragraph, conjecture of Ito, Teruyama and Yoshida that six is the only exception",
+        "prior_credit": "Hiro Ito, Junichi Teruyama and Yuichi Yoshida conjecture this in Section 4 of An almost optimal algorithm for Winkler's sorting pairs in bins (2012), after a computer search up to twenty bins, and the selected edition restates it. Peter Winkler gave the lower bound. The bound is attained for one more than a power of two piles, by the work of Ito, Teruyama and Yoshida and by Theorem 12 of the edition. Together with the values for at most eight piles that the edition takes from OEIS A013927, the explicit solutions of the edition show that it is attained for every number of piles from two to twenty-three except six and for twenty-five and twenty-seven. The smallest open case is twenty-four."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every $n\\ge2$ with $n\\ne6$, the order of the $n$ piles $\\{1,1\\},\\dots,\\{n,n\\}$ can be reversed with exactly $\\lceil n(2n-1)/3\\rceil$ moves, so that $a(n)=\\lceil n(2n-1)/3\\rceil$. Thus six is the only number of piles, from two on, for which Winkler's lower bound is not attained.",
+          "title": "Conjecture of Ito, Teruyama and Yoshida that six is the only exception, from two piles on, to Winkler's bound for reversing piles of two cards",
+          "value": "A proof would determine every term of OEIS A013927 by a closed formula. A counterexample would be a second number of piles that needs more moves than Winkler's bound, the first candidates being twenty-four and twenty-six."
+        },
+        "zh": {
+          "statement": "对每个 $n\\ge2$ 且 $n\\ne6$，$n$ 堆 $\\{1,1\\},\\dots,\\{n,n\\}$ 的顺序可以恰用 $\\lceil n(2n-1)/3\\rceil$ 步反转，从而 $a(n)=\\lceil n(2n-1)/3\\rceil$。因此在两堆及以上的堆数中，六是唯一使 Winkler 下界不可达的堆数。",
+          "title": "Ito、Teruyama 与 Yoshida 猜想：反转每堆两张牌的牌堆时，在两堆及以上的堆数中六是 Winkler 下界的唯一例外",
+          "value": "证明将以封闭公式确定 OEIS A013927 的每一项；反例将是另一个需要多于 Winkler 下界步数的堆数，首要候选为二十四与二十六。"
+        }
+      }
+    }
+  }
 }
