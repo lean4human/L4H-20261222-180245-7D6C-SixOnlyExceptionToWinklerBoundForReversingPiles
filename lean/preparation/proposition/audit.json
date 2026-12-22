@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The six-pile case is excluded explicitly. The source reports no bound-length solution for 24 or 26, while the target remains open rather than treating the search list as a proof.",
+      "clause": "source-claim",
+      "conclusion": "The source states the conjecture for all n at least two except six and identifies 24 as the smallest unverified case. The target binds the same universal quantifier, exception, and equality.",
+      "definitions": "The source states the conjecture for all n at least two except six and identifies 24 as the smallest unverified case. The target binds the same universal quantifier, exception, and equality.",
+      "dependencies": "The frozen target elaborated independently with the pinned Lean environment and no task-specific axioms.",
+      "hypotheses": "The source states the conjecture for all n at least two except six and identifies 24 as the smallest unverified case. The target binds the same universal quantifier, exception, and equality.",
+      "nonvacuity": "The six-pile case is excluded explicitly. The source reports no bound-length solution for 24 or 26, while the target remains open rather than treating the search list as a proof.",
+      "quantifiers": "The source states the conjecture for all n at least two except six and identifies 24 as the smallest unverified case. The target binds the same universal quantifier, exception, and equality.",
+      "scope_and_credit": "Strehler abstract and Section 1, arXiv v1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d1cb9939719d5546d23ef2ea0c3a7d3dd4be1a2ce88554509237a58baecc8f57",
+  "repository": "lean4human/L4H-20261222-180245-7D6C-SixOnlyExceptionToWinklerBoundForReversingPiles",
+  "reviewer_operation": "site-review-W_kCtiCgW1ds5iqNiVUV-BCE3vm87_Gv-sv7LhKBCEM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source states the conjecture for all n at least two except six and identifies 24 as the smallest unverified case. The target binds the same universal quantifier, exception, and equality. The six-pile case is excluded explicitly. The source reports no bound-length solution for 24 or 26, while the target remains open rather than treating the search list as a proof.",
+  "source_digest": "9c2da109bf51d0a99c2e5d0aaa032699a0dde83074cb873ce38665793490952d",
+  "target_id": "proposition"
+}
